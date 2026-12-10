@@ -39,6 +39,6 @@ def update_todo(updated_todo:Todo,todo_id:int):
 def delete_todo(todo_id:int):
     for index,i in enumerate(todos):
         if i.id == todo_id:
-            todos[index].pop()
+            todos.pop(index)
             return {"Message":"Data removed"}
     return {"error":"Data not found"}
