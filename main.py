@@ -1,44 +1,24 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from typing import Any
 
 app = FastAPI()
 
-todos =[]
-class Todo(BaseModel):
-    task : str
-    id : int 
-    completed:bool
+users = []
+class User(BaseModel) :
+    name : str
+    age : int 
+    password : Any
 
-@app.post("/todos")
-def create_todo(todo:Todo):
-    todos.append(todo)
-    return {"message":"Todo added",
-            "data" : todo}
+class response(BaseModel):
+    name : str 
+    age : int 
 
-@app.get("/todos")
-def see_todos():
-    return todos
+@app.get("/users",response_model=list[response])
+def get_users():
+    return users
 
-@app.get("/todos/{user_id}")
-def see_todo_id(user_id:int):
-    for i in todos :
-        if i.id == user_id:
-            return i
-    return {"Error" : "todo not found"}
-
-@app.put("/todos/{todo_id}")
-def update_todo(updated_todo:Todo,todo_id:int):
-    for index,i in enumerate(todos):
-        if i.id == todo_id :
-            todos[index] = updated_todo
-            return {"Message" :"Todo Updated",
-                    "data" : updated_todo}
-    return {"error":"Data not found"}
-
-@app.delete("/todos/{todo_id}")
-def delete_todo(todo_id:int):
-    for index,i in enumerate(todos):
-        if i.id == todo_id:
-            todos.pop(index)
-            return {"Message":"Data removed"}
-    return {"error":"Data not found"}
+@app.post("/users")
+def create_users(user : User):
+    users.append(user)
+    return {"message" : "User created"}
